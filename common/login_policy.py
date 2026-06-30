@@ -4,7 +4,7 @@
 设计目的
 --------
 框架登录流程（``module_admin/service/login_service.py``）不应反向依赖任何业务
-模块的审核/准入逻辑（例如 ``module_learning`` 的注册审核）。业务模块把"登录前
+模块的审核/准入逻辑（例如某业务模块的注册审核）。业务模块把"登录前
 校验"写在各自的 ``hooks.py`` 里，用 ``@LoginPolicyHooks.register_login_validator``
 注册；框架在认证通过后、签发 token 前统一调用，从而实现"框架只定机制，业务自注册"。
 
