@@ -1,0 +1,22 @@
+# 统一换行符:文本文件入库统一为 LF;二进制文件不做转换(避免损坏)
+# 这样 git 不再每次提示 LF will be replaced by CRLF
+* text=auto eol=lf
+
+# 显式声明二进制文件(按需补充)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.eot   binary
+*.otf   binary
+*.mp3   binary
+*.mp4   binary
+*.wgt   binary
+*.apk   binary
+*.ipa   binary
+*.pdf   binary
+*.pyc   binary
