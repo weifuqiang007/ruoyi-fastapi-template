@@ -1,0 +1,44 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# ===== 日志 =====
+logs/
+*.log
+pip_install*.log
+uv_install.log
+backend.log
+
+# ===== 环境配置 =====
+# .env.* 作为各环境部署模板入库,不忽略;如需忽略本地覆盖文件,可自行加 .env.local
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 构建产物 / 临时 =====
+*.bak
+*.tmp
+*.swp
