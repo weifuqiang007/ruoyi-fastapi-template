@@ -36,6 +36,9 @@ class AppSettings(BaseSettings):
     app_disable_redoc: bool = False
     app_trusted_proxy_ips: str = '127.0.0.1,::1'
     app_trusted_proxy_hops: int = 1
+    # 应用统一时区（提醒/调度全链路统一使用，避免跨端时区错位）
+    # Windows 运行需安装 tzdata 包以支持 zoneinfo
+    app_tz: str = 'Asia/Shanghai'
 
 
 class JwtSettings(BaseSettings):
@@ -236,6 +239,26 @@ class CachePathConfig:
     PATHSTR = 'caches'
 
 
+class PushSettings(BaseSettings):
+    """
+    移动端推送配置（module_push）
+
+    支持「两者都接」的通道抽象：极光 JPush（默认实现）+ uni-push（预留）。
+    任意通道凭证留空则该通道自动降级为「仅站内通知」，不阻断提醒投递。
+    """
+
+    push_enabled: bool = True
+    # 极光 JPush（REST API v3）
+    jpush_app_key: str = ''
+    jpush_master_secret: str = ''
+    jpush_push_url: str = 'https://api.jpush.cn/v3/push'
+    jpush_push_url_group: str = 'https://api.jpush.cn/v3/push/grop'
+    # uni-push / DCloud（预留，第一期仅占位）
+    unipush_app_id: str = ''
+    unipush_app_key: str = ''
+    unipush_master_secret: str = ''
+
+
 class GetConfig:
     """
     获取配置
@@ -250,6 +273,13 @@ class GetConfig:
         """
         # 实例化应用配置模型
         return AppSettings()
+
+    def get_push_config(self) -> PushSettings:
+        """
+        获取推送配置
+        """
+        # 实例化推送配置模型
+        return PushSettings()
 
     def get_jwt_config(self) -> JwtSettings:
         """
@@ -356,3 +386,5 @@ GenConfig = get_config.get_gen_config()
 UploadConfig = get_config.get_upload_config()
 # MinIO配置
 MinioConfig = get_config.get_minio_config()
+# 推送配置
+PushConfig = get_config.get_push_config()
